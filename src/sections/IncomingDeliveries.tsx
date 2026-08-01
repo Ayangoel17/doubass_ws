@@ -48,10 +48,11 @@ const GIFTS: Gift[] = [
     title: "Mystery Brick",
     reveal: "Tiny LEGO set.",
     note: [
-      "No deep meaning.",
-      "It just looked cute.",
-      "Just like your reaction when you see tiny things.",
+      "It comes with instructions. You will not read them.",
+      "Estimated build time: 40 minutes. Your actual time: ongoing, indefinite.",
+      "One piece will go missing within a week. It will be a structural one.",
     ],
+    fine: "assembly unsupervised · complaints not entertained",
     accent: "from-amber-300/25 to-rose-500/15",
   },
   {
