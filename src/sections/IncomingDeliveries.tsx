@@ -21,6 +21,8 @@ interface Gift {
   note: string[];
   /** Optional small print, rendered in mono at the bottom of the back face. */
   fine?: string;
+  /** Optional shipping status badge shown on the front face. */
+  status?: string;
   /** Accent gradient for the front face bloom. */
   accent: string;
 }
@@ -31,11 +33,13 @@ const GIFTS: Gift[] = [
     emoji: "🫁",
     title: "Emergency Anxiety Kit",
     reveal: "A breathing plushie.",
+    status: "🚚 Currently travelling",
     note: [
-      "For the days when your anxiety decides to become the main character.",
-      "Hopefully this little idiot reminds you to slow down and breathe.",
-      "(If it helps even a little, it has already done its job.)",
+      "This tiny idiot couldn't make it in time.",
+      "It'll be waiting for you before I head back.",
+      "Hopefully it'll be useful on the days when your brain decides to become unnecessarily loud.",
     ],
+    fine: "(if it helps even a little, it has already done its job)",
     accent: "from-cyan-400/25 to-violet-500/15",
   },
   {
@@ -143,9 +147,15 @@ function FlipCard({
             {gift.title}
           </h3>
 
-          <span className="relative font-mono text-[9px] uppercase tracking-[0.24em] text-white/30">
-            tap to open
-          </span>
+          {gift.status ? (
+            <span className="relative inline-flex items-center gap-1.5 rounded-full border border-amber-300/25 bg-amber-300/[0.08] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-amber-200/85">
+              {gift.status}
+            </span>
+          ) : (
+            <span className="relative font-mono text-[9px] uppercase tracking-[0.24em] text-white/30">
+              tap to open
+            </span>
+          )}
 
           {/* shipping label corner */}
           <span className="absolute right-4 top-4 rounded-md border border-white/10 bg-black/30 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/35 backdrop-blur">
@@ -254,6 +264,72 @@ export function IncomingDeliveries() {
           />
         ))}
       </div>
+
+      {/* ── gift terms & conditions ───────────────────────────────── */}
+      <motion.div
+        initial={{ opacity: 0, y: 26 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-8% 0px" }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="glass mt-6 overflow-hidden p-0"
+      >
+        <div className="flex items-center gap-2.5 border-b border-white/10 bg-white/[0.03] px-6 py-3.5">
+          <span className="text-sm">🧾</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/40">
+            gift terms &amp; conditions
+          </span>
+        </div>
+
+        <div className="px-6 py-6 sm:px-8">
+          <p className="text-[15px] text-white/70">
+            The following gifts are provided free of cost.
+          </p>
+          <p className="mt-1 text-[15px] font-medium text-white">
+            Except...
+          </p>
+
+          {/* the one gift with a price attached */}
+          <motion.div
+            whileHover={{ y: -4 }}
+            transition={{ type: "spring", stiffness: 260, damping: 20 }}
+            className="mt-5 flex flex-col gap-4 rounded-2xl border border-fuchsia-400/25 bg-gradient-to-br from-fuchsia-500/[0.1] to-cyan-400/[0.06] px-5 py-5 sm:flex-row sm:items-center"
+          >
+            <motion.span
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-white/10 bg-black/25 text-2xl"
+              animate={{ rotate: [0, -8, 8, 0] }}
+              transition={{ duration: 4, repeat: Infinity, repeatDelay: 1.5 }}
+            >
+              🎮
+            </motion.span>
+
+            <div className="min-w-0">
+              <p className="text-lg font-semibold tracking-tight text-white">
+                Arcade Challenge
+              </p>
+              <p className="mt-1 text-[14px] leading-relaxed text-white/60">
+                The loser buys the winner a surprise gift.
+              </p>
+            </div>
+
+            <div className="sm:ml-auto sm:text-right">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-fuchsia-200/60">
+                spoiler
+              </p>
+              <p className="mt-1 text-[15px] font-medium text-white">
+                You&apos;re going to lose. 😂
+              </p>
+              <p className="mt-0.5 font-mono text-[11px] text-white/30">
+                start saving money
+              </p>
+            </div>
+          </motion.div>
+
+          <p className="mt-5 font-mono text-[11px] leading-relaxed text-white/25">
+            terms subject to change · challenge non-negotiable · rematches
+            granted generously
+          </p>
+        </div>
+      </motion.div>
 
       {/* progress hint until everything has been opened */}
       <AnimatePresence>

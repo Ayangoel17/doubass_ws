@@ -119,6 +119,16 @@ export const MEMORIES: Memory[] = [
     tilt: 5,
   },
   {
+    id: "threat-cat",
+    kind: "image",
+    src: "/media/threat-cat.jpg",
+    caption: "Pitt vitt jayegi kisi din tu mujhse.",
+    subcaption:
+      "An actual threat, delivered by cat. Issued roughly weekly. Never once acted upon.",
+    emoji: "🐱",
+    tilt: 4,
+  },
+  {
     id: "mirror-fit",
     kind: "image",
     src: "/media/mirror-fit.jpg",
@@ -157,6 +167,7 @@ export const INSIDE_JOKES: string[] = [
   '"Haan dekhte hain." Translation: absolutely not, ever.',
   "An app once told you that you look like Beyoncé. You never recovered.",
   "Your greeting is a middle finger. It has been for years. It's fine.",
+  '"Pitt vitt jayegi kisi din tu mujhse." Still waiting. Zero follow-through.',
   "You bullied an entire canteen and they still gave you extra fries.",
   "The group project you 'helped' with by supervising loudly.",
   "One (1) brownie. Still outstanding. Interest compounding.",
