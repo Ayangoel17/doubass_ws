@@ -1,0 +1,4 @@
+# This is a personal gift page containing photos of a private individual.
+# Reachable by link, but not meant to be indexed.
+User-agent: *
+Disallow: /
